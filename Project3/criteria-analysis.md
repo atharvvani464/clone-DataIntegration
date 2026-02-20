@@ -127,9 +127,11 @@ Criterion 5 – At Least One Unstructured Data Source
 
 Status: Satisfied
 
-This project includes a highly unstructured dataset in the form of video game reviews. These reviews consist of long-form, free-text user-generated content with no fixed structure, varying length, informal language, and inconsistent formatting.
+This project includes a highly unstructured dataset in the form of video game reviews. These reviews consist of long-form, free-text user-generated content with no fixed structure, varying length, informal language, and inconsistent formatting. Originally in a semi-structured format, we converted this file to .txt(unstructured) and a csv file using a python script.
 
-The Video Game Reviews dataset contains natural language fields such as summary and review_text, which represent raw human-written opinions and feedback. This data is inherently unstructured and required downstream processing and feature extraction (e.g., sentiment-related metrics and text statistics) before being stored in Parquet and loaded into the lakehouse.
+Path: video-gamez/initial-load/Video Game Reviews/initial-load_Video Game Reviews_reviews_Video_Games_5.txt
+
+The Video Game Reviews dataset contains natural language fields such as summary and review_text, which represent raw human-written opinions and feedback. This data is inherently unstructured and requires downstream processing and feature extraction (e.g., sentiment-related metrics and text statistics) before being stored in Parquet and loaded into the lakehouse. These serve as our newly derived attributes.
 
 Because the reviews are purely text-based and originate from real-world user submissions, they clearly satisfy the requirement for at least one unstructured data source in the lakehouse architecture.
 
@@ -278,5 +280,6 @@ GCS lakehouse structure
 BigQuery tables
 
 This criteria-analysis.md file
+
 
 All steps are reproducible via the notebook.
