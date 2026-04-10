@@ -1,0 +1,74 @@
+
+version: 2
+
+sources:
+  - name: video_games_raw
+    database: dataintegration-484521
+    schema: computer_games_raw  
+    tables:
+      - name: metacritic_scores
+      - name: most_played_games
+      - name: nintendo_games
+      - name: populat_steam_games
+      - name: steam_store_games
+      - name: vgsales
+      - name: vgsales_external
+      - name: video_game_reviews
+
+models:
+  - name: stg_metacritic_scores
+    description: Staging model for metacritic scores source data.
+    data_tests:
+      - check_row_count_equals:
+          arguments:
+            raw_table: "{{ source('video_games_raw', 'metacritic_scores') }}"
+
+  - name: stg_most_played_games
+    description: Staging model for most played games source data.
+    data_tests:
+      - check_row_count_equals:
+          arguments:
+            raw_table: "{{ source('video_games_raw', 'most_played_games') }}"
+
+  - name: stg_nintendo_games
+    description: Staging model for nintendo games source data.
+    data_tests:
+      - check_row_count_equals:
+          arguments:
+            raw_table: "{{ source('video_games_raw', 'nintendo_games') }}"
+
+  - name: stg_populat_steam_games
+    description: Staging model for populat steam games source data.
+    data_tests:
+      - check_row_count_equals:
+          arguments:
+            raw_table: "{{ source('video_games_raw', 'populat_steam_games') }}"
+
+  - name: stg_steam_store_games
+    description: Staging model for steam store games source data.
+    data_tests:
+      - check_row_count_equals:
+          arguments:
+            raw_table: "{{ source('video_games_raw', 'steam_store_games') }}"
+
+
+  - name: stg_vgsales
+    description: Staging model for vgsales source data.
+    data_tests:
+      - check_row_count_equals:
+          arguments:
+            raw_table: "{{ source('video_games_raw', 'vgsales') }}"
+
+  - name: stg_vgsales_external
+    description: Staging model for vgsales external source data.
+    data_tests:
+      - check_row_count_equals:
+          arguments:
+            raw_table: "{{ source('video_games_raw', 'vgsales_external') }}"
+
+  - name: stg_video_game_reviews
+    description: Staging model for video game reviews source data.
+    data_tests:
+      - check_row_count_equals:
+          arguments:
+            raw_table: "{{ source('video_games_raw', 'video_game_reviews') }}"
