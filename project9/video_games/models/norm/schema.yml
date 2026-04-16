@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: computer_games_tmp
+    database: dataintegration-484521
+    schema: computer_games_tmp
+    tables:
+      - name: game_name_canonical_map
+
+models:
+  - name: dim_games
+    description: Canonical game dimension built from canonical name mapping and staged sources.
+
+  - name: map_game_genres
+    description: Game-to-genre mapping table assembled from multiple staged sources.
+
+  - name: map_game_developers
+    description: Game-to-developer mapping table assembled from multiple staged sources.
+
+  - name: map_game_categories
+    description: Game-to-category mapping table assembled from staged steam sources.
+
+  - name: fact_metacritic
+    description: Metacritic metrics by canonical game.
+
+  - name: fact_most_played
+    description: Most-played metrics by canonical game.
+
+  - name: fact_nintendo
+    description: Nintendo review metrics by canonical game.
+
+  - name: fact_popular_steam
+    description: Popular steam metrics by canonical game.
+
+  - name: fact_steam_store
+    description: Steam store metrics by canonical game.
+
+  - name: fact_vgsales
+    description: VG sales metrics by canonical game.
+
+  - name: fact_vgsales_external
+    description: External VG sales metrics by canonical game.
