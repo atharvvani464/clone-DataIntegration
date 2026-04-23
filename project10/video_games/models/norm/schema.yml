@@ -1,0 +1,159 @@
+version: 2
+
+sources:
+  - name: computer_games_tmp
+    database: dataintegration-484521
+    schema: computer_games_tmp
+    tables:
+      - name: game_name_canonical_map
+
+models:
+  - name: dim_games
+    description: Canonical game dimension built from canonical name mapping and staged sources.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+      - name: game_name
+        tests:
+          - not_null
+          - unique
+
+  - name: map_game_genres
+    description: Game-to-genre mapping table assembled from multiple staged sources.
+    tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['game_id', 'genre_name']
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+      - name: genre_name
+        tests:
+          - not_null
+
+  - name: map_game_developers
+    description: Game-to-developer mapping table assembled from multiple staged sources.
+    tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['game_id', 'developer_name']
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+      - name: developer_name
+        tests:
+          - not_null
+
+  - name: map_game_categories
+    description: Game-to-category mapping table assembled from staged steam sources.
+    tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['game_id', 'category_name']
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+      - name: category_name
+        tests:
+          - not_null
+
+  - name: fact_metacritic
+    description: Metacritic metrics by canonical game.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+
+  - name: fact_most_played
+    description: Most-played metrics by canonical game.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+
+  - name: fact_nintendo
+    description: Nintendo review metrics by canonical game.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+
+  - name: fact_popular_steam
+    description: Popular steam metrics by canonical game.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+
+  - name: fact_steam_store
+    description: Steam store metrics by canonical game.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+
+  - name: fact_vgsales
+    description: VG sales metrics by canonical game.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+
+  - name: fact_vgsales_external
+    description: External VG sales metrics by canonical game.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id

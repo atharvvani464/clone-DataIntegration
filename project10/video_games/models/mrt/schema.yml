@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: platform_investment_roi
+    description: Platform-level sales and review performance for role-playing games.
+    columns:
+      - name: platform
+        tests:
+          - not_null
+
+  - name: steam_hidden_gems
+    description: Potential under-discovered steam games with high approval and low active players.
+    columns:
+      - name: game_name
+        tests:
+          - not_null
+
+  - name: developer_quality_matrix
+    description: Developer and genre performance matrix based on metacritic outcomes.
+    tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['developer_name', 'genre_name']
+
+  - name: nintendo_quality_audit
+    description: Comparison of nintendo internal quality scores and external market scores.
+    columns:
+      - name: game_name
+        tests:
+          - not_null
+
+  - name: developer_genre_quality_trends
+    description: Developer and genre trend table including average and best metacritic performance.
+    tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['developer_name', 'genre_name']
