@@ -1,0 +1,112 @@
+{
+  "question": "Which developers and genres have the best average Metacritic performance?",
+  "build_info": {
+    "status": "cached",
+    "table_count": 24,
+    "catalog_path": "/Users/atharvvani/Downloads/DataIntegration/project10/video_games/target/catalog.json"
+  },
+  "selected_tables": [
+    {
+      "table": "developer_genre_quality_trends",
+      "schema": "dbt_video_games_mrt",
+      "database": "dataintegration-484521",
+      "description": "Developer and genre trend table including average and best metacritic performance.",
+      "row_count": 3376,
+      "columns": [
+        "developer_name",
+        "genre_name",
+        "games_released",
+        "avg_metascore",
+        "best_performing_score"
+      ],
+      "score": 14.7664,
+      "token_overlap": 5
+    },
+    {
+      "table": "developer_quality_matrix",
+      "schema": "dbt_video_games_mrt",
+      "database": "dataintegration-484521",
+      "description": "Developer and genre performance matrix based on metacritic outcomes.",
+      "row_count": 3376,
+      "columns": [
+        "developer_name",
+        "genre_name",
+        "games_released",
+        "avg_metascore"
+      ],
+      "score": 7.715,
+      "token_overlap": 3
+    },
+    {
+      "table": "stg_nintendo_games",
+      "schema": "dbt_video_games_stg",
+      "database": "dataintegration-484521",
+      "description": "Staging model for nintendo games source data.",
+      "row_count": 1094,
+      "columns": [
+        "meta_score",
+        "title",
+        "platform",
+        "date",
+        "user_score",
+        "link",
+        "esrb_rating",
+        "developers",
+        "genres",
+        "_data_source",
+        "_load_time"
+      ],
+      "score": 5.9528,
+      "token_overlap": 2
+    },
+    {
+      "table": "stg_populat_steam_games",
+      "schema": "dbt_video_games_stg",
+      "database": "dataintegration-484521",
+      "description": "Staging model for populat steam games source data.",
+      "row_count": 122611,
+      "columns": [
+        "appid",
+        "name",
+        "release_date",
+        "estimated_owners",
+        "peak_ccu",
+        "required_age",
+        "price",
+        "discountdlc_count",
+        "about_the_game",
+        "supported_languages",
+        "full_audio_languages",
+        "reviews"
+      ],
+      "score": 5.9528,
+      "token_overlap": 2
+    },
+    {
+      "table": "platform_investment_roi",
+      "schema": "dbt_video_games_mrt",
+      "database": "dataintegration-484521",
+      "description": "Platform-level sales and review performance for role-playing games.",
+      "row_count": 15,
+      "columns": [
+        "platform",
+        "avg_metascore",
+        "total_global_sales_millions",
+        "games_analyzed"
+      ],
+      "score": 5.1055,
+      "token_overlap": 2
+    }
+  ],
+  "sql_suggestion": "SELECT *\nFROM `dataintegration-484521.dbt_video_games_mrt.developer_genre_quality_trends`\nLIMIT 50",
+  "artifacts": {
+    "dataset_path": "/Users/atharvvani/Downloads/DataIntegration/final_project/outputs/dataset.parquet",
+    "vega_spec_path": "/Users/atharvvani/Downloads/DataIntegration/final_project/outputs/vega_spec.json"
+  },
+  "timing_ms": {
+    "metadata": 0.14,
+    "data": 0.51,
+    "visualization": 0.26,
+    "total": 0.92
+  }
+}

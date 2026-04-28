@@ -1,0 +1,375 @@
+{
+  "rounds": 5,
+  "questions": [
+    "Which platform has the strongest return on investment for role-playing games?",
+    "Show hidden steam games with high approval and low current players.",
+    "Which developers and genres have the best average Metacritic performance?"
+  ],
+  "metadata_latency_ms": {
+    "naive_avg": 0.151,
+    "indexed_avg": 0.147,
+    "improvement_pct": 2.78
+  },
+  "pipeline_latency_ms": {
+    "avg_total": 3.135,
+    "avg_metadata": 0.137,
+    "avg_data": 2.643,
+    "avg_visualization": 0.351
+  },
+  "sample_runs": [
+    {
+      "question": "Which platform has the strongest return on investment for role-playing games?",
+      "build_info": {
+        "status": "cached",
+        "table_count": 24,
+        "catalog_path": "/Users/atharvvani/Downloads/DataIntegration/project10/video_games/target/catalog.json"
+      },
+      "selected_tables": [
+        {
+          "table": "platform_investment_roi",
+          "schema": "dbt_video_games_mrt",
+          "database": "dataintegration-484521",
+          "description": "Platform-level sales and review performance for role-playing games.",
+          "row_count": 15,
+          "columns": [
+            "platform",
+            "avg_metascore",
+            "total_global_sales_millions",
+            "games_analyzed"
+          ],
+          "score": 13.6678,
+          "token_overlap": 5
+        },
+        {
+          "table": "stg_nintendo_games",
+          "schema": "dbt_video_games_stg",
+          "database": "dataintegration-484521",
+          "description": "Staging model for nintendo games source data.",
+          "row_count": 1094,
+          "columns": [
+            "meta_score",
+            "title",
+            "platform",
+            "date",
+            "user_score",
+            "link",
+            "esrb_rating",
+            "developers",
+            "genres",
+            "_data_source",
+            "_load_time"
+          ],
+          "score": 6.6164,
+          "token_overlap": 3
+        },
+        {
+          "table": "stg_vgsales",
+          "schema": "dbt_video_games_stg",
+          "database": "dataintegration-484521",
+          "description": "Staging model for vgsales source data.",
+          "row_count": 55792,
+          "columns": [
+            "rank",
+            "name",
+            "basename",
+            "genre",
+            "esrb_rating",
+            "platform",
+            "publisher",
+            "developer",
+            "vgchartz_score",
+            "critic_score",
+            "user_score",
+            "total_shipped"
+          ],
+          "score": 4.3434,
+          "token_overlap": 2
+        },
+        {
+          "table": "stg_vgsales_external",
+          "schema": "dbt_video_games_stg",
+          "database": "dataintegration-484521",
+          "description": "Staging model for vgsales external source data.",
+          "row_count": 55792,
+          "columns": [
+            "Rank",
+            "Name",
+            "basename",
+            "Genre",
+            "ESRB_Rating",
+            "Platform",
+            "Publisher",
+            "Developer",
+            "VGChartz_Score",
+            "Critic_Score",
+            "User_Score",
+            "Total_Shipped"
+          ],
+          "score": 4.3434,
+          "token_overlap": 2
+        },
+        {
+          "table": "stg_most_played_games",
+          "schema": "dbt_video_games_stg",
+          "database": "dataintegration-484521",
+          "description": "Staging model for most played games source data.",
+          "row_count": 5000,
+          "columns": [
+            "No_",
+            "Name",
+            "Current_",
+            "Peak_24th",
+            "All_time_peak",
+            "_data_source",
+            "_load_time"
+          ],
+          "score": 4.1893,
+          "token_overlap": 2
+        }
+      ],
+      "sql_suggestion": "SELECT *\nFROM `dataintegration-484521.dbt_video_games_mrt.platform_investment_roi`\nLIMIT 50",
+      "artifacts": {
+        "dataset_path": "/Users/atharvvani/Downloads/DataIntegration/final_project/outputs/dataset.parquet",
+        "vega_spec_path": "/Users/atharvvani/Downloads/DataIntegration/final_project/outputs/vega_spec.json"
+      },
+      "timing_ms": {
+        "metadata": 0.14,
+        "data": 32.41,
+        "visualization": 1.37,
+        "total": 33.92
+      }
+    },
+    {
+      "question": "Show hidden steam games with high approval and low current players.",
+      "build_info": {
+        "status": "cached",
+        "table_count": 24,
+        "catalog_path": "/Users/atharvvani/Downloads/DataIntegration/project10/video_games/target/catalog.json"
+      },
+      "selected_tables": [
+        {
+          "table": "steam_hidden_gems",
+          "schema": "dbt_video_games_mrt",
+          "database": "dataintegration-484521",
+          "description": "Potential under-discovered steam games with high approval and low active players.",
+          "row_count": 1060,
+          "columns": [
+            "game_name",
+            "positive_ratings",
+            "all_time_peak",
+            "current_players",
+            "approval_rating"
+          ],
+          "score": 24.4475,
+          "token_overlap": 8
+        },
+        {
+          "table": "platform_investment_roi",
+          "schema": "dbt_video_games_mrt",
+          "database": "dataintegration-484521",
+          "description": "Platform-level sales and review performance for role-playing games.",
+          "row_count": 15,
+          "columns": [
+            "platform",
+            "avg_metascore",
+            "total_global_sales_millions",
+            "games_analyzed"
+          ],
+          "score": 4.5459,
+          "token_overlap": 2
+        },
+        {
+          "table": "stg_populat_steam_games",
+          "schema": "dbt_video_games_stg",
+          "database": "dataintegration-484521",
+          "description": "Staging model for populat steam games source data.",
+          "row_count": 122611,
+          "columns": [
+            "appid",
+            "name",
+            "release_date",
+            "estimated_owners",
+            "peak_ccu",
+            "required_age",
+            "price",
+            "discountdlc_count",
+            "about_the_game",
+            "supported_languages",
+            "full_audio_languages",
+            "reviews"
+          ],
+          "score": 4.5459,
+          "token_overlap": 2
+        },
+        {
+          "table": "stg_steam_store_games",
+          "schema": "dbt_video_games_stg",
+          "database": "dataintegration-484521",
+          "description": "Staging model for steam store games source data.",
+          "row_count": 27075,
+          "columns": [
+            "appid",
+            "name",
+            "release_date",
+            "english",
+            "developer",
+            "publisher",
+            "platforms",
+            "required_age",
+            "categories",
+            "genres",
+            "steamspy_tags",
+            "achievements"
+          ],
+          "score": 4.5459,
+          "token_overlap": 2
+        },
+        {
+          "table": "dim_games",
+          "schema": "dbt_video_games_norm",
+          "database": "dataintegration-484521",
+          "description": "Canonical game dimension built from canonical name mapping and staged sources.",
+          "row_count": 68677,
+          "columns": [
+            "game_id",
+            "game_name",
+            "basename",
+            "original_release_date",
+            "original_release_year",
+            "platform",
+            "genre",
+            "esrb_rating",
+            "publisher",
+            "_data_source",
+            "_load_time"
+          ],
+          "score": 2.273,
+          "token_overlap": 1
+        }
+      ],
+      "sql_suggestion": "SELECT *\nFROM `dataintegration-484521.dbt_video_games_mrt.steam_hidden_gems`\nLIMIT 50",
+      "artifacts": {
+        "dataset_path": "/Users/atharvvani/Downloads/DataIntegration/final_project/outputs/dataset.parquet",
+        "vega_spec_path": "/Users/atharvvani/Downloads/DataIntegration/final_project/outputs/vega_spec.json"
+      },
+      "timing_ms": {
+        "metadata": 0.14,
+        "data": 0.68,
+        "visualization": 0.29,
+        "total": 1.11
+      }
+    },
+    {
+      "question": "Which developers and genres have the best average Metacritic performance?",
+      "build_info": {
+        "status": "cached",
+        "table_count": 24,
+        "catalog_path": "/Users/atharvvani/Downloads/DataIntegration/project10/video_games/target/catalog.json"
+      },
+      "selected_tables": [
+        {
+          "table": "developer_genre_quality_trends",
+          "schema": "dbt_video_games_mrt",
+          "database": "dataintegration-484521",
+          "description": "Developer and genre trend table including average and best metacritic performance.",
+          "row_count": 3376,
+          "columns": [
+            "developer_name",
+            "genre_name",
+            "games_released",
+            "avg_metascore",
+            "best_performing_score"
+          ],
+          "score": 14.7664,
+          "token_overlap": 5
+        },
+        {
+          "table": "developer_quality_matrix",
+          "schema": "dbt_video_games_mrt",
+          "database": "dataintegration-484521",
+          "description": "Developer and genre performance matrix based on metacritic outcomes.",
+          "row_count": 3376,
+          "columns": [
+            "developer_name",
+            "genre_name",
+            "games_released",
+            "avg_metascore"
+          ],
+          "score": 7.715,
+          "token_overlap": 3
+        },
+        {
+          "table": "stg_nintendo_games",
+          "schema": "dbt_video_games_stg",
+          "database": "dataintegration-484521",
+          "description": "Staging model for nintendo games source data.",
+          "row_count": 1094,
+          "columns": [
+            "meta_score",
+            "title",
+            "platform",
+            "date",
+            "user_score",
+            "link",
+            "esrb_rating",
+            "developers",
+            "genres",
+            "_data_source",
+            "_load_time"
+          ],
+          "score": 5.9528,
+          "token_overlap": 2
+        },
+        {
+          "table": "stg_populat_steam_games",
+          "schema": "dbt_video_games_stg",
+          "database": "dataintegration-484521",
+          "description": "Staging model for populat steam games source data.",
+          "row_count": 122611,
+          "columns": [
+            "appid",
+            "name",
+            "release_date",
+            "estimated_owners",
+            "peak_ccu",
+            "required_age",
+            "price",
+            "discountdlc_count",
+            "about_the_game",
+            "supported_languages",
+            "full_audio_languages",
+            "reviews"
+          ],
+          "score": 5.9528,
+          "token_overlap": 2
+        },
+        {
+          "table": "platform_investment_roi",
+          "schema": "dbt_video_games_mrt",
+          "database": "dataintegration-484521",
+          "description": "Platform-level sales and review performance for role-playing games.",
+          "row_count": 15,
+          "columns": [
+            "platform",
+            "avg_metascore",
+            "total_global_sales_millions",
+            "games_analyzed"
+          ],
+          "score": 5.1055,
+          "token_overlap": 2
+        }
+      ],
+      "sql_suggestion": "SELECT *\nFROM `dataintegration-484521.dbt_video_games_mrt.developer_genre_quality_trends`\nLIMIT 50",
+      "artifacts": {
+        "dataset_path": "/Users/atharvvani/Downloads/DataIntegration/final_project/outputs/dataset.parquet",
+        "vega_spec_path": "/Users/atharvvani/Downloads/DataIntegration/final_project/outputs/vega_spec.json"
+      },
+      "timing_ms": {
+        "metadata": 0.13,
+        "data": 0.52,
+        "visualization": 0.31,
+        "total": 0.95
+      }
+    }
+  ]
+}

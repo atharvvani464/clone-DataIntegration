@@ -1,0 +1,85 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Top candidate tables for: Which developers and genres have the best average Metacritic performance?",
+  "title": "Lake Table Relevance + Row Volume",
+  "data": {
+    "values": [
+      {
+        "table": "developer_genre_quality_trends",
+        "schema": "dbt_video_games_mrt",
+        "row_count": 3376,
+        "score": 14.7664,
+        "description": "Developer and genre trend table including average and best metacritic performance."
+      },
+      {
+        "table": "developer_quality_matrix",
+        "schema": "dbt_video_games_mrt",
+        "row_count": 3376,
+        "score": 7.715,
+        "description": "Developer and genre performance matrix based on metacritic outcomes."
+      },
+      {
+        "table": "stg_nintendo_games",
+        "schema": "dbt_video_games_stg",
+        "row_count": 1094,
+        "score": 5.9528,
+        "description": "Staging model for nintendo games source data."
+      },
+      {
+        "table": "stg_populat_steam_games",
+        "schema": "dbt_video_games_stg",
+        "row_count": 122611,
+        "score": 5.9528,
+        "description": "Staging model for populat steam games source data."
+      },
+      {
+        "table": "platform_investment_roi",
+        "schema": "dbt_video_games_mrt",
+        "row_count": 15,
+        "score": 5.1055,
+        "description": "Platform-level sales and review performance for role-playing games."
+      }
+    ]
+  },
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "table",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "Table"
+    },
+    "x": {
+      "field": "score",
+      "type": "quantitative",
+      "title": "Relevance Score"
+    },
+    "color": {
+      "field": "row_count",
+      "type": "quantitative",
+      "title": "Row Count"
+    },
+    "tooltip": [
+      {
+        "field": "table",
+        "type": "nominal"
+      },
+      {
+        "field": "schema",
+        "type": "nominal"
+      },
+      {
+        "field": "score",
+        "type": "quantitative"
+      },
+      {
+        "field": "row_count",
+        "type": "quantitative"
+      },
+      {
+        "field": "description",
+        "type": "nominal"
+      }
+    ]
+  }
+}
