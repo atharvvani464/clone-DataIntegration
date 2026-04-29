@@ -4,7 +4,10 @@ import json
 
 import streamlit as st
 
-from .utils import ensure_output_dir
+try:
+    from .utils import ensure_output_dir
+except ImportError:
+    from final_project.qna_agent.utils import ensure_output_dir
 
 
 def load_vega_spec() -> dict:
